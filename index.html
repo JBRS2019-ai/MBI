@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorik Bremer — Management Buy-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #ffffff;
+    --sand: #f2ede4;
+    --sand-mid: #e8e0d3;
+    --ink: #2a2520;
+    --ink-mid: #4a4440;
+    --muted: #8a827a;
+    --terracotta: #c4704a;
+    --terracotta-light: #f0e3da;
+    --sage: #6b8f71;
+    --sage-light: #e4ede5;
+    --sky: #5b8fa8;
+    --sky-light: #e2eef4;
+    --line: rgba(42,37,32,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .nav-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--terracotta-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  .nav-name-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none; align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--terracotta) !important;
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  #hero {
+    padding: 9rem 3rem 6rem;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--terracotta-light);
+    color: var(--terracotta);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+
+  .hero-h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-intro {
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--ink-mid);
+    margin-bottom: 2.5rem;
+    max-width: 52ch;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    padding: 0.85rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--ink-mid);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--terracotta); }
+
+  .btn-ghost::after { content: '↓'; font-size: 1rem; }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 40px rgba(42,37,32,0.07), 0 0 0 1px var(--line);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-card-profile {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .profile-avatar-lg {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, #e8d5c8 0%, #d4b8a5 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  .profile-info h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .profile-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .profile-info p::before { content: '📍'; font-size: 0.75rem; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .h-stat {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .h-stat-num {
+    font-family: 'Lora', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .h-stat-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .hero-card-footer {
+    background: var(--sage-light);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+
+  .hero-card-footer .icon {
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem;
+  }
+
+  .hero-card-footer p {
+    font-size: 0.83rem;
+    font-style: italic;
+    color: var(--sage);
+    line-height: 1.6;
+    font-family: 'Lora', serif;
+  }
+
+  /* SECTION BASE */
+  .section {
+    padding: 6rem 3rem;
+  }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--terracotta); }
+
+  .section-lead {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.85;
+    color: var(--ink-mid);
+    max-width: 58ch;
+  }
+
+  /* THESIS */
+  #thesis {
+    background: var(--sand);
+  }
+
+  .thesis-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 5rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .thesis-cards {
+    display: flex; flex-direction: column; gap: 1px;
+    background: var(--sand-mid);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .thesis-card {
+    background: var(--warm-white);
+    padding: 1.75rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .thesis-card:hover { background: #fdfaf7; }
+
+  .thesis-card-header {
+    display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 0.6rem;
+  }
+
+  .thesis-num {
+    background: var(--terracotta-light);
+    color: var(--terracotta);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .thesis-card h3 {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    padding-top: 0.15rem;
+  }
+
+  .thesis-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    padding-left: 2.75rem;
+  }
+
+  .ai-highlight {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 1px 20px rgba(42,37,32,0.06);
+    position: sticky; top: 110px;
+  }
+
+  .ai-highlight .tag {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--sky-light);
+    color: var(--sky);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.35rem 0.85rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .ai-highlight h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .ai-highlight h3 em { font-style: italic; color: var(--sky); }
+
+  .ai-highlight p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ink-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .ai-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.65rem;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ai-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+
+  .ai-list li .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+    margin-top: 0.45rem;
+  }
+
+  /* RIGHT TO WIN */
+  #rtw {
+    background: var(--warm-white);
+  }
+
+  .rtw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .rtw-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .rtw-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(42,37,32,0.08); }
+
+  .rtw-icon-wrap {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.3rem;
+  }
+
+  .rtw-card:nth-child(1) .rtw-icon-wrap { background: var(--terracotta-light); }
+  .rtw-card:nth-child(2) .rtw-icon-wrap { background: var(--sage-light); }
+  .rtw-card:nth-child(3) .rtw-icon-wrap { background: var(--sky-light); }
+  .rtw-card:nth-child(4) .rtw-icon-wrap { background: #f3eefb; }
+  .rtw-card:nth-child(5) .rtw-icon-wrap { background: var(--terracotta-light); }
+  .rtw-card:nth-child(6) .rtw-icon-wrap { background: var(--sage-light); }
+
+  .rtw-card h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .rtw-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+
+  /* TRACK RECORD */
+  #track-record {
+    background: var(--sand);
+  }
+
+  .track-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: end; margin-bottom: 3.5rem;
+  }
+
+  .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .tl-item {
+    background: var(--warm-white);
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    align-items: start;
+    transition: box-shadow 0.2s;
+  }
+
+  .tl-item:hover { box-shadow: 0 4px 20px rgba(42,37,32,0.07); }
+
+  .tl-meta { padding-top: 0.1rem; }
+
+  .tl-years {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-company {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .tl-badge {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  .tl-exit { background: var(--terracotta-light); color: var(--terracotta); }
+  .tl-senior { background: var(--sky-light); color: var(--sky); }
+  .tl-founder { background: var(--sage-light); color: var(--sage); }
+
+  .tl-content h3 {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .tl-content p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+
+  /* CRITERIA / CONTACT */
+  #criteria {
+    background: var(--warm-white);
+  }
+
+  .criteria-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 5rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .criteria-items {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .crit-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .crit-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 0.1rem;
+    font-size: 0.65rem; color: var(--sage);
+  }
+
+  .crit-text h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .crit-text p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* CONTACT CARD */
+  .contact-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: sticky; top: 110px;
+  }
+
+  .contact-card-top {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--terracotta-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  .contact-card-top h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-card-top p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .contact-card > p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.85rem 1rem;
+    background: var(--warm-white);
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+
+  .contact-link:hover { background: var(--terracotta-light); color: var(--terracotta); }
+
+  .contact-link .link-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .contact-link:hover .link-icon { background: rgba(196,112,74,0.15); }
+
+  .btn-contact {
+    width: 100%;
+    background: var(--terracotta);
+    color: white;
+    padding: 1rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: opacity 0.2s;
+  }
+
+  .btn-contact:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--sand);
+    border-top: 1px solid var(--line);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .footer-left span {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--terracotta); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.65s, transform 0.65s;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; gap: 3rem; padding: 7rem 1.5rem 4rem; }
+    .thesis-layout, .criteria-layout, .track-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .rtw-grid { grid-template-columns: 1fr 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .rtw-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-avatar">JB</div>
+    <span class="nav-name-text">Jorik Bremer</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#rtw">Profiel</a></li>
+    <li><a href="#track-record">Ervaring</a></li>
+    <li><a href="#criteria">Contact</a></li>
+    <li><a href="mailto:jbremer@holland9.com" class="nav-cta">Gesprek aanvragen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div>
+    <div class="hero-tag">Management Buy-In · Nederland</div>
+    <h1 class="hero-h1">Ik zoek een bedrijf<br>waarvan de <em>beste jaren</em><br>nog moeten komen.</h1>
+    <p class="hero-intro">Mijn naam is Jorik. Twintig jaar lang heb ik bedrijven gebouwd, teams gevormd en nieuwe markten geopend. Nu zoek ik een bedrijf met goede botten en een eigenaar die toe is aan de volgende stap, om het samen de toekomst in te loodsen.</p>
+    <div class="hero-actions">
+      <a href="mailto:jbremer@holland9.com" class="btn-primary">Stuur me een bericht</a>
+      <a href="#thesis" class="btn-ghost">Meer lezen</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-profile">
+      <div class="profile-avatar-lg">JB</div>
+      <div class="profile-info">
+        <h3>Jorik Bremer</h3>
+        <p>Bergen NH, Nederland</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num">20+</div>
+        <div class="h-stat-label">Jaar in tech en commercie</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">3×</div>
+        <div class="h-stat-label">Succesvol gefundeerd en geëxiteerd</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">MSc</div>
+        <div class="h-stat-label">Erasmus Universiteit, RSM</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">6</div>
+        <div class="h-stat-label">Verschillende industrieën geleid</div>
+      </div>
+    </div>
+    <div class="hero-card-footer">
+      <span class="icon">💬</span>
+      <p>"Ik ben niet op zoek naar een functie. Ik ben op zoek naar het juiste bedrijf, op het juiste moment."</p>
+    </div>
+  </div>
+</div>
+
+<!-- THESIS -->
+<section id="thesis" class="section">
+  <div class="container">
+    <div class="eyebrow fade-in">De achtergrond</div>
+    <h2 class="section-title fade-in">Waarom <em>nu</em> het juiste moment is<br>voor een doorgewinterde buitenstaander</h2>
+
+    <div class="thesis-layout">
+      <div>
+        <div class="thesis-cards fade-in">
+          <div class="thesis-card">
+            <div class="thesis-card-header">
+              <div class="thesis-num">1</div>
+              <h3>Opvolging én participatie</h3>
+            </div>
+            <p>Een grote generatie ondernemers nadert de exitfase, of zoekt een strategische partner om samen door te groeien. Soms is dat een volledige overname, soms een aandeelhouderschap waarbij de ondernemer zelf betrokken blijft. Beide vormen vragen hetzelfde: iemand die de cultuur omarmt én de volgende groeifase kan aandrijven. Ik sta open voor beide constructies.</p>
+          </div>
+          <div class="thesis-card">
+            <div class="thesis-card-header">
+              <div class="thesis-num">2</div>
+              <h3>AI herdefinieert het speelveld</h3>
+            </div>
+            <p>Kunstmatige intelligentie verandert wat operationeel uitmuntend betekent. Bedrijven die dit nu goed aanpakken, bouwen een voorsprong die moeilijk in te halen is. Maar het vereist iemand die technologie van binnenuit begrijpt én weet hoe je mensen meekrijgt in verandering.</p>
+          </div>
+          <div class="thesis-card">
+            <div class="thesis-card-header">
+              <div class="thesis-num">3</div>
+              <h3>Continuïteit plus versnelling</h3>
+            </div>
+            <p>De beste overname is geen breuk, maar een versnelling. Wat het bedrijf goed maakt, blijft intact. Wat het bedrijf groter kan maken, wordt aangepakt. Dat vereist eerder empathie en geduld dan een revolutie.</p>
+          </div>
+          <div class="thesis-card">
+            <div class="thesis-card-header">
+              <div class="thesis-num">4</div>
+              <h3>De uitvoeringskloof overbruggen</h3>
+            </div>
+            <p>Strategie is zelden het probleem. De uitvoering ervan wel. Twintig jaar bouwen in technisch complexe, onzekere markten heeft mij geleerd hoe je de kloof overbrugt tussen ambitie en realiteit, week na week.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ai-highlight fade-in">
+          <div class="tag">✦ AI-tijdperk</div>
+          <h3>Dit moment vraagt een <em>specifiek</em> soort leider</h3>
+          <p>Niet elke manager kan een AI-transitie leiden. Het vraagt technologisch inzicht, commercieel instinct en het vermogen om een team te bewegen zonder het te verliezen.</p>
+          <p>Dat is precies de combinatie die ik meeneem: twintig jaar in de voorkant van technologische verschuivingen, van Android in 2009 tot CRISPR in 2024, altijd aan de commerciële kant van het verhaal.</p>
+          <ul class="ai-list">
+            <li><span class="dot"></span>AI-tooling implementeren op een manier die werkt voor uw team</li>
+            <li><span class="dot"></span>Bestaande proposities herpositioneren voor een nieuwe marktvraag</li>
+            <li><span class="dot"></span>Commerciële motor versnellen met data en slimme automatisering</li>
+            <li><span class="dot"></span>Talent aantrekken dat anders niet naar een MKB-bedrijf kijkt</li>
+            <li><span class="dot"></span>Een groeiverhaal bouwen dat ook voor een bank of investeerder overtuigend is</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIGHT TO WIN -->
+<section id="rtw" class="section">
+  <div class="container">
+    <div class="eyebrow fade-in">Wie ik ben</div>
+    <h2 class="section-title fade-in">Zes redenen waarom dit<br><em>voor mij logisch</em> is</h2>
+    <p class="section-lead fade-in">Niet als sollicitant die zichzelf aanprijst, maar als iemand die eerlijk kan zeggen: dit is het profiel dat bij deze fase past. En dit is waarom.</p>
+
+    <div class="rtw-grid fade-in">
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">🔍</div>
+        <h3>Vroeg zien wat anderen nog niet zien</h3>
+        <p>Android in 2009 toen iedereen iOS bouwde. Quick commerce in 2014, nu de standaard in de sector. CRISPR agtech vóór de EU-regelgeving klaarde. Vroeg arriveren in nieuwe domeinen is een gewoonte geworden, niet een toevalstreffer.</p>
+      </div>
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">⚡</div>
+        <h3>Van nul naar schaal, drie keer over</h3>
+        <p>Drie bedrijven opgericht, geleid en met succes overgedragen. De disciplines van bouwen, schalen en verkopen zijn voor mij geen theorie, maar de dagelijkse praktijk van meer dan een decennium.</p>
+      </div>
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">🤝</div>
+        <h3>Complexe proposities verkoopbaar maken</h3>
+        <p>Van CRISPR-deals met zaadveredelaars tot Open Banking-partnerships met retailers. Altijd dezelfde uitdaging: iets technisch complexs vertalen naar een beslissing die een bestuurder durft te nemen.</p>
+      </div>
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">💡</div>
+        <h3>Technologie en mensen verbinden</h3>
+        <p>Bij Microsoft een team van 21 aangestuurd midden in een culturele en technologische transformatie. Diep begrip opgebouwd van hoe je mensen meekrijgt in verandering zonder hen te verliezen.</p>
+      </div>
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">🌍</div>
+        <h3>Nederland als thuismarkt</h3>
+        <p>Mijn hele loopbaan in de Nederlandse markt opgebouwd, met uitlopers naar EMEA, India en China. Sterk netwerk in tech, venture en MKB-ecosysteem. Ik begrijp de Nederlandse zakelijke cultuur van binnenuit.</p>
+      </div>
+      <div class="rtw-card">
+        <div class="rtw-icon-wrap">🧭</div>
+        <h3>Standvastig in onzekerheid</h3>
+        <p>Elk bedrijf dat ik bouwde was vroeg, onzeker en technisch complex. Dat is geen bijzaak, dat was de definitie van de opdracht. Iemand die bij tegenwind standhoudt en bij kansen doorpakt, zonder dat het team de weg kwijtraakt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK RECORD -->
+<section id="track-record" class="section">
+  <div class="container">
+    <div class="track-intro fade-in">
+      <div>
+        <div class="eyebrow">De ervaring</div>
+        <h2 class="section-title">Twintig jaar in de<br><em>voorkant van verandering</em></h2>
+      </div>
+      <p class="section-lead">Van Android-studio tot Microsoft, van fintech tot CRISPR plantenbiotechnologie. Elke stap was de moeilijke route, niet de veilige. Dat is een patroon, geen toeval.</p>
+    </div>
+
+    <div class="timeline fade-in">
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2024 – 2025</div>
+          <div class="tl-company">Hudson River Biotechnology</div>
+          <span class="tl-badge tl-senior">Director Sales</span>
+        </div>
+        <div class="tl-content">
+          <h3>CRISPR plantenteelt commercialiseren in EMEA, India &amp; China</h3>
+          <p>DNA-vrije CRISPR-technologie vertaald naar deal-ready proposities voor zaadveredelaars en agri-food multinationals. Complexe regulatory context, lange cycles, en uiterst goed opgeleide kopers vroegen om een combinatie van wetenschappelijk begrip en commerciële discipline.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2022 – 2023</div>
+          <div class="tl-company">Cropin · Google &amp; Gates Foundation</div>
+          <span class="tl-badge tl-senior">Director Sales</span>
+        </div>
+        <div class="tl-content">
+          <h3>Intelligent Agriculture Cloud in Europa introduceren</h3>
+          <p>Europese commerciële architectuur opgezet voor 's werelds eerste Intelligent Agriculture Cloud, actief in 92 landen. Eerste Europese partnerships gesloten met voedselproducenten en grondstoffenhandelaren rond supply chain traceability en ESG-rapportage.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2022</div>
+          <div class="tl-company">Kevin · €65M Series A</div>
+          <span class="tl-badge tl-senior">Country Manager NL</span>
+        </div>
+        <div class="tl-content">
+          <h3>Open Banking betaalinfrastructuur opzetten in Nederland</h3>
+          <p>Na de €65M Series A geleid door Accel de volledige Nederlandse operatie opgebouwd: team, merchant pipeline en bankpartner-onderhandelingen. Navigeren in een two-sided payments marketplace met PSD2 en SCA-compliance als dagelijkse realiteit.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2020 – 2021</div>
+          <div class="tl-company">Antler · $1B+ AUM</div>
+          <span class="tl-badge tl-founder">EiR</span>
+        </div>
+        <div class="tl-content">
+          <h3>Deep-tech ventures beoordelen en mede-bouwen</h3>
+          <p>Volledige cycle van company creation doorlopen bij een van de meest actieve early-stage venture platforms ter wereld. Resulteerde in een scherp analytisch kader voor het vroeg herkennen van de beperkende factor in een venture, en het bijsturen ervan.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2017 – 2019</div>
+          <div class="tl-company">Microsoft · Amsterdam</div>
+          <span class="tl-badge tl-senior">Business Lead OSS</span>
+        </div>
+        <div class="tl-content">
+          <h3>Open-source omzetgroei aansturen in Benelux</h3>
+          <p>Team van 21 aangestuurd tijdens de strategische transformatie van Microsoft naar cloud-first platform. Azure groeide 73–98% jaar-op-jaar. Diep begrip opgebouwd van hoe platformbedrijven schalen via developer ecosystemen.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <div class="tl-years">2009 – 2017</div>
+          <div class="tl-company">Holland9 · Droidcon · Pluplus</div>
+          <span class="tl-badge tl-exit">3× Founder / Exit</span>
+        </div>
+        <div class="tl-content">
+          <h3>Drie bedrijven gebouwd en geëxiteerd als founder-CEO</h3>
+          <p>Holland9 (Android-studio, acquired by Troido GmbH) gebouwd toen Android nog als verliezer gold. Droidcon Amsterdam opgericht als 's werelds grootste Android developer conference-serie. Pluplus: marketplace voor 2-uur same-day delivery met Parcel International als investeerder, uitgerold bij Kijkshop en Praxis. Het model dat in 2014 is gebouwd is vandaag de infrastructuur achter Uber Direct en de quick commerce-sector. Vijf jaar te vroeg is een ander probleem dan ongelijk hebben.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRITERIA + CONTACT -->
+<section id="criteria" class="section">
+  <div class="container">
+    <div class="eyebrow fade-in">Wat ik zoek</div>
+    <h2 class="section-title fade-in">Een gesprek begint<br>met <em>herkenning</em></h2>
+    <p class="section-lead fade-in">Ik kijk niet naar de grootste deal, maar naar het beste fit. Dat kan een volledige MBI zijn, maar ook een participatie waarbij ik als aandeelhoudende partner meegroei en mede verantwoordelijkheid neem voor de koers en waardeontwikkeling. De transactievorm volgt het verhaal, niet andersom.</p>
+
+    <div class="criteria-layout fade-in">
+      <div class="criteria-items">
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>€200K – €1M LTM EBITDA</h4>
+            <p>Bewezen winstgevendheid als fundament voor verdere opbouw. Ik zoek geen turnaround, maar een versnelling vanuit een gezonde basis.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>Minimaal 10% EBITDA-marge, of een duidelijk pad daarnaar</h4>
+            <p>Operationele gezondheid die ruimte geeft om in groei en transitie te investeren zonder direct druk op de operatie.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>Privaat gehouden, bij voorkeur met een opvolgingsvraagstuk</h4>
+            <p>De continuïteit van het bedrijf staat voor mij centraal. Ik ben geïnteresseerd in een eerlijk gesprek over wat er nodig is na de overdracht.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>B2B, kennisintensief of technologie-adjacent</h4>
+            <p>Domeinen waar mijn combinatie van technologisch inzicht en commerciële executie direct verschil maakt voor klanten en groei.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>Gevestigd in Nederland of Benelux</h4>
+            <p>Mijn thuismarkt als startpunt, met de optie om richting EMEA uit te breiden waar het businessmodel dat toelaat en de markt het vraagt.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>AI-potentieel dat nog niet volledig benut is</h4>
+            <p>Geen harde eis, maar een sterke voorkeur. Bedrijven waarbij technologische adoptie een echte, duurzame concurrentiepositie kan bouwen.</p>
+          </div>
+        </div>
+        <div class="crit-item">
+          <div class="crit-check">✓</div>
+          <div class="crit-text">
+            <h4>MBI of participatie, beide zijn bespreekbaar</h4>
+            <p>Een volledige overname is niet de enige weg. Ik sta ook open voor een aandeelhouderschap waarbij de huidige ondernemer betrokken blijft en ik als medegroeiende partner instap, met inbreng van kennis, netwerk en kapitaal. De structuur volgt het gesprek.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <div class="contact-avatar">JB</div>
+            <div>
+              <h3>Jorik Bremer</h3>
+              <p>Bergen NH · Open voor gesprek</p>
+            </div>
+          </div>
+          <p>Of u nu eigenaar bent die nadenkt over de toekomst van uw bedrijf, of een bedrijfsmakelaar met een passende kandidaat, ik sta open voor een eerste kennismaking. Geen pitch, geen haast. Gewoon een goed gesprek.</p>
+          <div class="contact-links">
+            <a href="mailto:jbremer@holland9.com" class="contact-link">
+              <div class="link-icon">✉️</div>
+              jbremer@holland9.com
+            </a>
+            <a href="https://linkedin.com/in/jobremer" target="_blank" class="contact-link">
+              <div class="link-icon">💼</div>
+              linkedin.com/in/jobremer
+            </a>
+          </div>
+          <a href="mailto:jbremer@holland9.com" class="btn-contact">Gesprek aanvragen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    Jorik Bremer
+    <span>Management Buy-In · Bergen NH, Nederland</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#rtw">Profiel</a></li>
+    <li><a href="#track-record">Ervaring</a></li>
+    <li><a href="mailto:jbremer@holland9.com">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
